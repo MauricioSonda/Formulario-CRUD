@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CRUD - Personas (Sistema Escolar)</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>CRUD - Mauricio Sonda</h1>
+
+  <div class="botones">
+    <button id="btnNuevo">➕</button>
+    <button id="btnCargar">🔄</button>
+  </div>
+
+  <div id="mensajeCarga" class="oculto">Cargando</div>
+
+  <table id="tablaPersonas">
+    <thead>
+      <tr class = "TituloColumnas">
+        <th>ID</th>
+        <th>Nombre</th>
+        <th>Apellido</th>
+        <th>Sexo</th>
+        <th>Fecha Nacimiento</th>
+        <th>Rol</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <!-- Modal -->
+  <div id="modal" class="modal oculto">
+    <div class="contenido-modal">
+      <h2 id="tituloModal">Nueva Persona</h2>
+
+      <form id="formPersona">
+        <input type="hidden" id="id_persona">
+
+        <label>Nombre:</label>
+        <input type="text" id="nombre" required>
+
+        <label>Apellido:</label>
+        <input type="text" id="apellido" required>
+
+        <label>Sexo:</label>
+        <div class="sexo">
+          <label><input type="radio" name="sexo" value="h"> Hombre</label>
+          <label><input type="radio" name="sexo" value="m"> Mujer</label>
+          <label><input type="radio" name="sexo" value="o"> Otro</label>
+        </div>
+
+        <label>Fecha de Nacimiento:</label>
+        <input type="date" id="fh_nac" required>
+
+        <label>Rol:</label>
+        <select id="id_rol" required>
+          <option value="">Selecciona un rol</option>
+          <option value="1">Alumno</option>
+          <option value="2">Profesor</option>
+          <option value="3">Administrativo</option>
+          <option value="4">Otro</option>
+        </select>
+
+        <div class="botones">
+          <button type="submit" id="btnGuardar">Guardar</button>
+          <button type="button" id="btnCancelar">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
